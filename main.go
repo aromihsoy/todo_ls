@@ -2,6 +2,7 @@ package main
 
 import (
 	"Todo_list/create"
+	"Todo_list/delete"
 	"Todo_list/storage"
 	"Todo_list/update"
 	"bufio"
@@ -76,7 +77,28 @@ func main() {
 			}
 
 		case "delete":
-			fmt.Print("")
+			fmt.Println("To find number task, enter 'read' in command\n")
+
+			for {
+				fmt.Println("Enter number task for her update:")
+
+				if !scanner.Scan() {
+					break
+				}
+				number_task := scanner.Text()
+
+				res, err := delete.DeleteTask(number_task)
+
+				if err == nil {
+					fmt.Println(res)
+					break
+				} else {
+					fmt.Println(err)
+				}
+			}
+
+		default:
+			fmt.Println("\n\033[31mInvalid command! Please, try again!\033[0m\n")
 		}
 	}
 }

@@ -13,7 +13,7 @@ func StorageAdd(task string) {
 
 func StorageGetAll() {
 	if len(storage_task) == 0 {
-		fmt.Println("\n\033[31mErrorTask storage is empty\033[0m\n")
+		fmt.Println("\n\033[31mError: Task storage is empty\033[0m\n")
 	}
 	read.ReadStorage(storage_task)
 }
@@ -24,4 +24,8 @@ func GetAll() []string {
 
 func StorageUpdate(index int, newText string) {
 	storage_task[index] = newText
+}
+
+func StorageDeleteTask(index int) {
+	storage_task = append(storage_task[:index], storage_task[index+1:]...)
 }

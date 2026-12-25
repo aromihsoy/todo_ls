@@ -26,6 +26,10 @@ func UpdateTask(number_task, new_task string) (string, error) {
 		return "", errors.New("\033[31mError: Incorrect task name\033[0m\n")
 	}
 
+	if len(new_task) < 3 {
+		return "", errors.New("\033[31mError: The task must be at least 3 characters long\033[0m\n")
+	}
+
 	storage.StorageUpdate(number-1, new_task)
 
 	return "\n\033[32mTask successfully updated!\033[0m\n", nil
