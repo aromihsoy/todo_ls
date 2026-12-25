@@ -16,7 +16,7 @@ func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
-		fmt.Println("Enter your command (create, read, update, delete):")
+		fmt.Println("Enter your command (create, read, update, delete, exit):")
 
 		//action
 		if !scanner.Scan() {
@@ -96,6 +96,10 @@ func main() {
 					fmt.Println(err)
 				}
 			}
+
+		case "exit":
+			fmt.Println("\n\033[32mHave a good day!\033[0m\n")
+			return
 
 		default:
 			fmt.Println("\n\033[31mInvalid command! Please, try again!\033[0m\n")
