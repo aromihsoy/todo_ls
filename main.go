@@ -3,6 +3,7 @@ package main
 import (
 	"Todo_list/create"
 	"Todo_list/delete"
+	"Todo_list/read"
 	"Todo_list/storage"
 	"Todo_list/update"
 	"bufio"
@@ -35,7 +36,7 @@ func main() {
 				}
 				task := scanner.Text()
 
-				res, err := create.Сreate_task(task)
+				res, err := create.Create_task(task)
 
 				if err == nil {
 					fmt.Println(res)
@@ -46,9 +47,21 @@ func main() {
 			}
 
 		case "read":
-			storage.StorageGetAll()
+			storage_task := storage.GetAll()
+
+			if len(storage_task) == 0 {
+				fmt.Println("\n\033[31mStorage task is empty\033[0m\n")
+				continue
+			}
+
+			read.ReadStorage(storage_task)
 
 		case "update":
+			if len(storage.GetAll()) == 0 {
+				fmt.Println("\n\033[31mStorage task is empty\033[0m\n")
+				continue
+			}
+
 			fmt.Println("To find number task, enter 'read' in command\n")
 
 			for {
@@ -77,10 +90,15 @@ func main() {
 			}
 
 		case "delete":
+			if len(storage.GetAll()) == 0 {
+				fmt.Println("\n\033[31mStorage task is empty\033[0m\n")
+				continue
+			}
+
 			fmt.Println("To find number task, enter 'read' in command\n")
 
 			for {
-				fmt.Println("Enter number task for her update:")
+				fmt.Println("Enter number task for her delete:")
 
 				if !scanner.Scan() {
 					break
