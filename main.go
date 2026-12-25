@@ -2,6 +2,7 @@ package main
 
 import (
 	"Todo_list/create"
+	"Todo_list/storage"
 	"bufio"
 	"fmt"
 	"os"
@@ -9,6 +10,7 @@ import (
 )
 
 func main() {
+	fmt.Println("Welcome to Todo List CLI!")
 	for {
 		fmt.Println("\nEnter your command (create, read, update, delete):")
 
@@ -37,7 +39,7 @@ func main() {
 			}
 
 		case "read":
-			fmt.Print("")
+			storage.StorageGetAll()
 
 		case "update":
 			fmt.Print("")
