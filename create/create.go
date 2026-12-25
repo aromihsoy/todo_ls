@@ -8,7 +8,7 @@ import (
 func Сreate_task(task string) (string, error) {
 	if task != "" {
 		storage.StorageAdd(task)
-		return "\nTask added successfully", nil
+		return "\n\033[32mTask added successfully\033[0m\n", nil
 	}
-	return "Incorrect task name, input again:\n", errors.New("Incorrect task name")
+	return "", errors.New("\033[31mError: Incorrect task name\033[0m\n")
 }

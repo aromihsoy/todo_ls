@@ -3,6 +3,7 @@ package main
 import (
 	"Todo_list/create"
 	"Todo_list/storage"
+	"Todo_list/update"
 	"bufio"
 	"fmt"
 	"os"
@@ -10,23 +11,28 @@ import (
 )
 
 func main() {
-	fmt.Println("Welcome to Todo List CLI!")
+	fmt.Println("Welcome to Todo List CLI!\n")
+	scanner := bufio.NewScanner(os.Stdin)
+
 	for {
-		fmt.Println("\nEnter your command (create, read, update, delete):")
+		fmt.Println("Enter your command (create, read, update, delete):")
 
 		//action
-		action_scanner := bufio.NewScanner(os.Stdin)
-		action_scanner.Scan()
-		action := action_scanner.Text()
-		strings.ToLower(action)
+		if !scanner.Scan() {
+			break
+		}
+		action := scanner.Text()
+		action = strings.ToLower(action)
 
 		switch action {
 		case "create":
 			for {
 				fmt.Println("\nEnter task name:")
-				task_scanner := bufio.NewScanner(os.Stdin)
-				task_scanner.Scan()
-				task := task_scanner.Text()
+
+				if !scanner.Scan() {
+					break
+				}
+				task := scanner.Text()
 
 				res, err := create.Сreate_task(task)
 
@@ -42,7 +48,32 @@ func main() {
 			storage.StorageGetAll()
 
 		case "update":
-			fmt.Print("")
+			fmt.Println("To find number task, enter 'read' in command\n")
+
+			for {
+				fmt.Println("Enter number task for her update:")
+
+				if !scanner.Scan() {
+					break
+				}
+				number_task := scanner.Text()
+
+				fmt.Println("Enter new task:")
+
+				if !scanner.Scan() {
+					break
+				}
+				new_task := scanner.Text()
+
+				res, err := update.UpdateTask(number_task, new_task)
+
+				if err == nil {
+					fmt.Println(res)
+					break
+				} else {
+					fmt.Println(err)
+				}
+			}
 
 		case "delete":
 			fmt.Print("")
